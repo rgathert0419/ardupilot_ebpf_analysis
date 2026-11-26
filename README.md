@@ -1,3 +1,10 @@
+## Ardupilot fork for optimization
+The following software is a fork of commit 20ed311 from the ardupilot project. The intention is to optimize cpu utilization for increased simulation speed. 
+
+Quick links (for myself)
+https://www.brendangregg.com/blog/2024-03-17/the-return-of-the-frame-pointers.html
+
+
 # ArduPilot Project
 
 [![Discord](https://img.shields.io/discord/674039678562861068.svg)](https://ardupilot.org/discord)
