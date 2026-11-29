@@ -863,6 +863,7 @@ void UARTDriver::_check_connection(void)
     if(curr_time - _last_connection_time < 100000){ // Check connections less often (100ms now)
         return;
     }
+    _last_connection_time = curr_time;
     if (_select_check(_listen_fd)) {
         _fd = accept(_listen_fd, nullptr, nullptr);
         if (_fd != -1) {
