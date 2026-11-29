@@ -58,7 +58,24 @@ class RunMission(vehicle_test_suite.TestSuite):
         self.set_streamrate(1)
         self.wait_ready_to_arm()
         self.arm_vehicle()
-        self.wait_disarmed(timeout=10000) # Making it longer
+        data_out = open("data_path.csv","w")
+        data_out.write("sim_time(s),lat,lon,alt,hdg\n")
+        curr_time = 0
+        while True:
+            
+            m = self.mav.recv_match(type="GLOBAL_POSITION_INT", blocking=True) # Got this from mavutil.py
+            time = m.time_boot_ms/1000 # Time in sec
+            if(time >= curr_time + 20): # Had a 20 sec interation
+                alt = m.relative_alt*0.001
+                lat = m.lat*1.0e-7
+                lon = m.lon*1.0e-7
+                hdg = m.hdg
+                data_out.write("%.0f,%.7f,%.7f,%.2f,%.0f\n" % (time, lat, lon, alt, hdg))
+                data_out.flush()
+                curr_time = time
+            if not self.armed() or time > 10000:
+                break # We done
+        data_out.close()
         self.stop_SITL()
 
 
