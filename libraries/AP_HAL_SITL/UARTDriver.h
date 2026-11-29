@@ -178,6 +178,10 @@ private:
     uint32_t _tx_stats_bytes;
     uint32_t _rx_stats_bytes;
 
+    // Getting a tic toc to make sure we have enough time to delay the driver a lil bit
+    uint64_t prev_send;
+    bool check_ready();
+
 };
 
 #endif

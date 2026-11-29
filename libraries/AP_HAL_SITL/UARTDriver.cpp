@@ -1195,7 +1195,7 @@ void UARTDriver::handle_reading_from_device_to_readbuffer()
             _fd = -1;
             _connected = false;
         }
-    } else if (_select_check(_fd)) {
+    } else if (check_ready() && _select_check(_fd)) { // checking every ms to do a longer send less often
         nread = recv(_fd, buf, space, MSG_DONTWAIT);
         if (nread <= 0 && !_is_udp) {
             // the socket has reached EOF
@@ -1227,6 +1227,16 @@ void UARTDriver::_timer_tick(void)
     handle_reading_from_device_to_readbuffer();
 }
 
+bool UARTDriver::check_ready()
+{
+    const uint64_t current_time = AP_HAL::micros64();
+    if(current_time - prev_send < 1000){ // 1000us = 1ms
+        return false; // We dont need to check right now
+    } else {
+        prev_send = current_time;
+        return true;
+    }
+}
 
 /*
   return timestamp estimate in microseconds for when the start of
