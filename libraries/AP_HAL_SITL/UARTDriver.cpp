@@ -858,6 +858,11 @@ void UARTDriver::_check_connection(void)
         // we only want 1 connection at a time
         return;
     }
+    // Removing checks through all the tics from first run
+    const uint64_t curr_time = AP_HAL::micros64();
+    if(curr_time - _last_connection_time < 100000){ // Check connections less often (100ms now)
+        return;
+    }
     if (_select_check(_listen_fd)) {
         _fd = accept(_listen_fd, nullptr, nullptr);
         if (_fd != -1) {
@@ -1230,13 +1235,14 @@ void UARTDriver::_timer_tick(void)
 bool UARTDriver::check_ready()
 {
     const uint64_t current_time = AP_HAL::micros64();
-    if(current_time - prev_send < 1000){ // 1000us = 1ms
+    if(current_time - prev_send < 10000){ // 1000us = 10ms
         return false; // We dont need to check right now
     } else {
         prev_send = current_time;
         return true;
     }
 }
+
 
 /*
   return timestamp estimate in microseconds for when the start of

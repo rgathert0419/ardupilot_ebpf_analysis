@@ -182,6 +182,8 @@ private:
     uint64_t prev_send;
     bool check_ready();
 
+    uint64_t _last_connection_time;
+
 };
 
 #endif
