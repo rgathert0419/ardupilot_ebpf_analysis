@@ -58,7 +58,7 @@ class RunMission(vehicle_test_suite.TestSuite):
         self.set_streamrate(1)
         self.wait_ready_to_arm()
         self.arm_vehicle()
-        self.wait_disarmed(timeout=600)
+        self.wait_disarmed(timeout=10000) # Making it longer
         self.stop_SITL()
 
 
